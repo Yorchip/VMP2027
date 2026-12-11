@@ -253,48 +253,23 @@
 
       <!-- BLOQUES 2, 3, 4 -->
       <div id="bloques_vmp">
-        <!-- BLOQUE 2 -->
-        <h2>2. Certificación y Registro DGT</h2>
+        <!-- BLOQUE 2 (SIN RÉGIMEN TRANSITORIO - VIGENTE DESDE 22/01/2027) -->
+        <h2>2. Certificación, Registro RNV y Placa DGT</h2>
 
-        <div class="field">
-          <label class="block-label">Fecha de comercialización del vehículo:</label>
-          <label class="check-row">
-            <input type="radio" name="fecha_com" value="pre2024" checked />
-            <span>Hasta el 21/01/2024 (Régimen Transitorio hasta 22/01/2027)</span>
-          </label>
-          <label class="check-row">
-            <input type="radio" name="fecha_com" value="post2024" />
-            <span>A partir del 22/01/2024 (Certificación Obligatoria)</span>
-          </label>
-        </div>
+        <p class="caption">ℹ️ <em>Finalizado el periodo transitorio el 22/01/2027, todo VMP debe contar con Certificado de Circulación DGT, inscripción en el RNV y etiqueta identificativa.</em></p>
 
-        <div id="campos_post2024" class="hidden">
-          <p class="caption">ℹ️ <em>Vehículo posterior a 22/01/2024: Evalúa Certificado, Registro RNV y Etiqueta DGT.</em></p>
-          <label class="check-row">
-            <input type="checkbox" id="post_cert" checked />
-            <span>¿Tiene Certificado de Circulación DGT?</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="post_reg" checked />
-            <span>¿Inscrito en el Registro de Vehículos Ligeros (RNV)?</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="post_etiq" checked />
-            <span>¿Exhibe la Etiqueta Identificativa (Placa DGT)?</span>
-          </label>
-        </div>
-
-        <div id="campos_pre2024">
-          <p class="caption">✅ <em>Vehículo anterior a 22/01/2024: La inscripción otorga Certificado Provisional DGT y placa Serie 'B'.</em></p>
-          <label class="check-row">
-            <input type="checkbox" id="pre_reg" />
-            <span>¿Inscrito en el Registro de Vehículos Ligeros (RNV)?</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="pre_etiq" />
-            <span>¿Exhibe la Etiqueta Identificativa (Placa Serie 'B')?</span>
-          </label>
-        </div>
+        <label class="check-row">
+          <input type="checkbox" id="vmp_cert" checked />
+          <span>¿Dispone de Certificado de Circulación DGT (placa de marcaje VMP)?</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="vmp_reg" checked />
+          <span>¿Inscrito en el Registro de Vehículos Ligeros (RNV)?</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="vmp_etiq" checked />
+          <span>¿Exhibe la Etiqueta Identificativa (Placa DGT)?</span>
+        </label>
 
         <div id="avisos_bloque2"></div>
 
@@ -321,7 +296,7 @@
         <h2>4. Conducta del Conductor y Equipamiento Técnico (Anexo XXI RGVeh / SANC 2026/27)</h2>
 
         <div class="alert alert-warn">
-          💡 <strong>Aviso de Vacatio Legis (Alumbrado):</strong> La obligación de llevar siempre encendido el alumbrado a todas horas (día y noche) del RD 518/2026 <strong>entrará en vigor el 1 de octubre de 2027</strong>. Actualmente solo es obligatorio de noche, en túneles o con escasa visibilidad.
+          💡 <strong>Aviso de Vacatio Legis (Alumbrado):</strong> La obligación de llevar siempre encendido el alumbrado a todas horas (día y noche) del RD 518/2026 <strong>entrará en vigor el 1 de octubre de 2027</strong>. Hasta esa fecha solo es obligatorio de noche, en túneles o con escasa visibilidad.
         </div>
 
         <div id="lista_infracciones"></div>
@@ -629,69 +604,45 @@
       bloqueRes.classList.remove("hidden");
 
       if (!paradaNoVmp) {
-        const fechaCom = document.querySelector('input[name="fecha_com"]:checked').value;
-        const esPost2024 = fechaCom === "post2024";
-        document.getElementById("campos_post2024").classList.toggle("hidden", !esPost2024);
-        document.getElementById("campos_pre2024").classList.toggle("hidden", esPost2024);
+        // BLOQUE 2: CERTIFICACIÓN, REGISTRO Y ETIQUETA (SIN RÉGIMEN TRANSITORIO)
+        const tieneCert = document.getElementById("vmp_cert").checked;
+        const tieneReg = document.getElementById("vmp_reg").checked;
+        const tieneEtiq = document.getElementById("vmp_etiq").checked;
 
-        let tieneCert, tieneReg, tieneEtiq;
+        if (!tieneCert && tieneReg) {
+          avisos2.innerHTML += `<div class="alert alert-warn">⚠️ <strong>VMP sin certificación habilitante:</strong> Finalizado el periodo transitorio el 22/01/2027, la inscripción previa en el RNV o el seguro no habilitan la circulación de un VMP sin Certificado DGT. Se aplica la sanción por carecer de certificado (VEH 22 B-2-5A) y procede su retirada/inmovilización conforme a instrucciones de Jefatura.</div>`;
+        }
 
-        if (esPost2024) {
-          tieneCert = document.getElementById("post_cert").checked;
-          tieneReg = document.getElementById("post_reg").checked;
-          tieneEtiq = document.getElementById("post_etiq").checked;
-
-          if (!tieneCert && tieneReg) {
-            avisos2.innerHTML += `<div class="alert alert-warn">⚠️ <strong>Aviso de inconsistencia registral:</strong> Un VMP comercializado tras el 22/01/2024 no puede estar oficialmente inscrito en el RNV si carece de Certificado DGT. Se aplicará la sanción matriz por carecer de certificado (VEH 22 B-2-5A).</div>`;
-          }
-
-          if (!tieneCert) {
-            denuncias.push({
-              concepto: "No disponer de certificado de circulación obligatorio para VMP (comercializado tras 22/01/2024)",
-              codigo: "VEH 22 B-2-5A",
-              cuantia: "200 €",
-              reducido: "100 €",
-              inmoviliza: "NO"
-            });
-          } else if (!tieneReg) {
-            denuncias.push({
-              concepto: "No inscribir el VMP en el Registro Nacional de Vehículos Ligeros",
-              codigo: "VEH 22 B-2-5B",
-              cuantia: "100 €",
-              reducido: "50 €",
-              inmoviliza: "NO"
-            });
-          } else if (!tieneEtiq) {
-            denuncias.push({
-              concepto: "No disponer o no exhibir la etiqueta identificativa (placa) de la DGT en VMP inscrito",
-              codigo: "VEH 22 B-2-5C",
-              cuantia: "80 €",
-              reducido: "40 €",
-              inmoviliza: "NO"
-            });
-          }
-        } else {
-          tieneReg = document.getElementById("pre_reg").checked;
-          tieneEtiq = document.getElementById("pre_etiq").checked;
-          tieneCert = tieneReg;
-
-          if (!tieneReg) {
-            denuncias.push({
-              concepto: "No inscribir el VMP en el Registro Nacional de Vehículos Ligeros",
-              codigo: "VEH 22 B-2-5B",
-              cuantia: "100 €",
-              reducido: "50 €",
-              inmoviliza: "NO"
-            });
-          } else if (!tieneEtiq) {
-            denuncias.push({
-              concepto: "No disponer o no exhibir la etiqueta identificativa (placa Serie 'B') en VMP inscrito",
-              codigo: "VEH 22 B-2-5C",
-              cuantia: "80 €",
-              reducido: "40 €",
-              inmoviliza: "NO"
-            });
-          }
+        if (!tieneCert) {
+          avisos2.innerHTML += `<div class="alert alert-err">⛔ <strong>VMP NO CERTIFICADO (FIN DE MORATORIA 22/01/2027):</strong> El vehículo carece del Certificado de Circulación VMP obligatorio y no está autorizado para circular.</div>`;
+          denuncias.push({
+            concepto: "Circular con VMP careciendo del certificado de circulación obligatorio (fin de régimen transitorio 22/01/2027)",
+            codigo: "VEH 22 B-2-5A",
+            cuantia: "200 €",
+            reducido: "100 €",
+            inmoviliza: "SÍ"
+          });
+          requiereInmovilizacion = true;
+          motivosInmovilizacion.push("VMP sin Certificado de Circulación obligatorio (fin del periodo transitorio el 22/01/2027; verificar depósito/baja/desguace según instrucción de Jefatura).");
+          observacionesPenales.push(
+            "OBSERVACIÓN ADMINISTRATIVA / TÉCNICA: VMP sin certificado de circulación tras la finalización del periodo transitorio (22/01/2027). No habilitado para circular aunque constara inscripción previa en RNV o seguro. Procede inmovilización/retirada conforme a las instrucciones operativas de Jefatura y codificado vigente."
+          );
+        } else if (!tieneReg) {
+          denuncias.push({
+            concepto: "No inscribir el VMP en el Registro Nacional de Vehículos Ligeros",
+            codigo: "VEH 22 B-2-5B",
+            cuantia: "100 €",
+            reducido: "50 €",
+            inmoviliza: "NO"
+          });
+        } else if (!tieneEtiq) {
+          denuncias.push({
+            concepto: "No disponer o no exhibir la etiqueta identificativa (placa) de la DGT en VMP inscrito",
+            codigo: "VEH 22 B-2-5C",
+            cuantia: "80 €",
+            reducido: "40 €",
+            inmoviliza: "NO"
+          });
         }
 
         if (!tieneReg && tieneEtiq) {
@@ -701,6 +652,7 @@
           );
         }
 
+        // BLOQUE 3: SEGURO OBLIGATORIO
         const pesoMom = parseFloat(document.getElementById("peso_mom").value) || 0;
         const estadoSeguro = document.getElementById("estado_seguro").value;
 
@@ -730,7 +682,7 @@
             if (cumpleTriple) {
               if (estadoSeguro === "circular_sin") {
                 denuncias.push({
-                  concepto: "Circular sin seguro obligatorio (VPL registrado con Placa DGT/Serie B)",
+                  concepto: "Circular sin seguro obligatorio (VPL certificado y registrado con Placa DGT)",
                   codigo: "SDA 5A",
                   cuantia: "300 €",
                   reducido: "150 €",
@@ -738,7 +690,7 @@
                 });
               } else {
                 denuncias.push({
-                  concepto: "Carecer de seguro obligatorio (VPL registrado con Placa DGT/Serie B)",
+                  concepto: "Carecer de seguro obligatorio (VPL certificado y registrado con Placa DGT)",
                   codigo: "SDA 5B",
                   cuantia: "200 €",
                   reducido: "100 €",
@@ -748,11 +700,12 @@
               requiereInmovilizacion = true;
               motivosInmovilizacion.push("Falta de Seguro Obligatorio en VPL registrado y matriculado.");
             } else {
-              avisos3.innerHTML = `<div class="alert alert-warn">ℹ️ <strong>Exento de denuncia de seguro:</strong> Según la Instrucción SAC 2026/13, la sanción por seguro en VPL (&lt; 25 kg) requiere cumplir simultáneamente los requisitos (Certificado/Provisional + Registro + Etiqueta/Placa 'B'). Al faltar la inscripción o la etiqueta, NO procede sancionar por seguro.</div>`;
+              avisos3.innerHTML = `<div class="alert alert-warn">ℹ️ <strong>Exento de denuncia de seguro:</strong> Según la Instrucción SAC 2026/13, la sanción por seguro en VPL (&lt; 25 kg) requiere cumplir simultáneamente los requisitos (Certificado + Registro + Etiqueta/Placa DGT). Al faltar alguno de ellos, NO procede sancionar por seguro.</div>`;
             }
           }
         }
 
+        // BLOQUE 4: CONDUCTA Y EQUIPAMIENTO
         document.querySelectorAll(".inf-check:checked").forEach(chk => {
           const def = INFRACCIONES_DEF.find(x => x.id === chk.dataset.id);
           if (def) {
@@ -765,6 +718,7 @@
         });
       }
 
+      // BLOQUE 5: RESULTADO
       const inmovEl = document.getElementById("estado_inmovilizacion");
       const listDenEl = document.getElementById("lista_denuncias");
       const cajaResEl = document.getElementById("caja_resumen");
@@ -836,12 +790,11 @@
       document.getElementById("velocidad_max").value = 25;
       document.getElementById("peso_mom").value = 20;
       document.getElementById("estado_seguro").value = "vigente";
-      document.querySelector('input[name="fecha_com"][value="pre2024"]').checked = true;
-      document.getElementById("post_cert").checked = true;
-      document.getElementById("post_reg").checked = true;
-      document.getElementById("post_etiq").checked = true;
+      document.getElementById("vmp_cert").checked = true;
+      document.getElementById("vmp_reg").checked = true;
+      document.getElementById("vmp_etiq").checked = true;
       document.querySelectorAll('input[type="checkbox"]').forEach(c => {
-        if (!["post_cert", "post_reg", "post_etiq"].includes(c.id)) c.checked = false;
+        if (!["vmp_cert", "vmp_reg", "vmp_etiq"].includes(c.id)) c.checked = false;
       });
       evaluar();
       window.scrollTo({ top: 0, behavior: "smooth" });
