@@ -2,287 +2,582 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VMP Policial - Asistente de Intervención</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d1a" />
+  <title>VMP Policial · Unidad Operativa</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #1e3a8a;
-      --accent: #f59e0b;
-      --info-bg: #eff6ff;
-      --info-border: #3b82f6;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
-      --err-bg: #fef2f2;
-      --err-border: #ef4444;
-      --ok-bg: #f0fdf4;
-      --ok-border: #22c55e;
+      --bg-app: #070d1a;
+      --bg-surface: #0f172a;
+      --bg-card: #131f38;
+      --bg-card-2: #182746;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(59, 130, 246, 0.45);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --blue-neon: #38bdf8;
+      --blue-tactical: #1d4ed8;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --info-bg: rgba(56, 189, 248, 0.12);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: radial-gradient(circle at top, #102042 0%, var(--bg-app) 62%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       line-height: 1.45;
-      padding: 12px;
+      padding-bottom: 92px;
     }
 
-    .container {
-      max-width: 680px;
+    /* Barra superior tipo app policial */
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 13, 26, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 720px;
       margin: 0 auto;
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      padding: 16px;
-      color: #fff;
-      text-align: center;
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
-    .header h1 {
+
+    .siren-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1e3a8a, #0f172a);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .brand-title {
       margin: 0;
-      font-size: 1.3rem;
-      letter-spacing: 1px;
-    }
-    .header p {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: #93c5fd;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
     }
-    .badge {
-      margin-top: 8px;
-      background: var(--accent);
-      color: #0f172a;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      display: inline-block;
-    }
 
-    .hero-img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .content { padding: 16px; }
-
-    h2 {
-      font-size: 1.12rem;
-      margin: 20px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid #e2e8f0;
-      color: #0f172a;
-    }
-
-    .alert {
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin: 10px 0;
-      border-left: 4px solid;
-      font-size: 0.92rem;
-    }
-    .alert-info { background: var(--info-bg); border-color: var(--info-border); }
-    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); }
-    .alert-err  { background: var(--err-bg);  border-color: var(--err-border); }
-    .alert-ok   { background: var(--ok-bg);   border-color: var(--ok-border); }
-    .alert ul { margin: 6px 0 0 18px; padding: 0; }
-
-    .field { margin: 12px 0; }
-    label.block-label {
-      display: block;
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 0.72rem;
+      color: var(--blue-neon);
       font-weight: 600;
-      font-size: 0.93rem;
+      letter-spacing: 0.5px;
+    }
+
+    .unit-pill {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #070d1a;
+      font-weight: 900;
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28);
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(19, 31, 56, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Tarjetas de sección */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-num {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue-neon);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
       margin-bottom: 6px;
     }
 
-    input[type="number"], select, textarea {
+    input[type="number"],
+    select,
+    textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      background: #fff;
-      color: var(--text);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .check-row {
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue-neon);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Filas táctiles tipo app */
+    .toggle-tile {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 9px 10px;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      margin: 8px 0;
+      gap: 11px;
+      background: var(--bg-card-2);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
       cursor: pointer;
-      background: #f8fafc;
-    }
-    .check-row input {
-      margin-top: 3px;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-    .check-row span { font-size: 0.93rem; }
-
-    .indent {
-      margin-left: 14px;
-      padding-left: 12px;
-      border-left: 3px solid #cbd5e1;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .caption {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin: 6px 0 10px;
+    .toggle-tile:hover {
+      border-color: rgba(56, 189, 248, 0.4);
     }
 
-    details.denuncia-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin: 8px 0;
-      background: #fff;
-    }
-    details.denuncia-card summary {
-      padding: 10px 12px;
-      font-weight: 700;
+    .toggle-tile input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 1.5px solid #64748b;
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      background: #f8fafc;
-      border-radius: 8px;
     }
-    details.denuncia-card .card-body {
-      padding: 10px 12px;
+
+    .toggle-tile input[type="checkbox"]:checked {
+      background: var(--blue-neon);
+      border-color: var(--blue-neon);
+    }
+
+    .toggle-tile input[type="checkbox"]:checked::after {
+      content: "✓";
+      color: #070d1a;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .toggle-text {
       font-size: 0.9rem;
-      border-top: 1px solid #e2e8f0;
+      color: #e2e8f0;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
+    .nested-box {
+      margin: 6px 0 10px 10px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
     }
-    button {
-      padding: 10px 14px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; flex: 1; }
-    .btn-secondary { background: #e2e8f0; color: #0f172a; }
 
-    .hidden { display: none !important; }
-
-    footer {
-      margin-top: 22px;
-      padding-top: 12px;
-      border-top: 1px solid #e2e8f0;
+    .hint-note {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--text-sub);
+      margin: 0 0 10px;
+    }
+
+    /* Alertas tácticas */
+    .alert {
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+      border: 1px solid;
+    }
+
+    .alert ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .alert li {
+      margin-bottom: 4px;
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+    }
+
+    .alert-warn {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+    }
+
+    .alert-err {
+      background: var(--red-bg);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fee2e2;
+    }
+
+    .alert-ok {
+      background: var(--green-bg);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #dcfce7;
+    }
+
+    /* Resultado e inmovilización */
+    .inmov-banner {
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid;
+    }
+
+    .inmov-banner.yes {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(127, 29, 29, 0.18));
+      border-color: rgba(248, 113, 113, 0.65);
+    }
+
+    .inmov-banner.no {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(20, 83, 45, 0.14));
+      border-color: rgba(74, 222, 128, 0.55);
+    }
+
+    .inmov-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.3px;
+    }
+
+    .inmov-banner ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+      font-size: 0.88rem;
+    }
+
+    details.inf-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+      overflow: hidden;
+    }
+
+    details.inf-card summary {
+      padding: 11px 13px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+    }
+
+    details.inf-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .amt-chip {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--blue-neon);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .inf-body {
+      padding: 10px 13px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .inf-body div {
+      margin-bottom: 4px;
+    }
+
+    code {
+      background: rgba(15, 23, 42, 0.85);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    textarea#resumen_texto {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.45;
+      resize: vertical;
+      margin-top: 6px;
+    }
+
+    /* Dock inferior fijo modo app */
+    .dock-actions {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(7, 13, 26, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .dock-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copiar {
+      flex: 1;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-reset {
+      background: var(--bg-card-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .app-footer {
+      margin-top: 12px;
+      padding: 12px 4px;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>🚔 POLICÍA LOCAL</h1>
-      <p>Control de Movilidad Urbana y VMP</p>
-      <div class="badge">20647PLV</div>
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="siren-badge" aria-hidden="true">🚨</div>
+        <div>
+          <h1 class="brand-title">Policía Local · VMP</h1>
+          <div class="brand-sub">Asistente Operativo de Intervención</div>
+        </div>
+      </div>
+      <div class="unit-pill">20647PLV</div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="status-strip">
+      <span class="status-dot">Modo Calle Activo</span>
+      <span id="contador_denuncias_pill">0 denuncias</span>
     </div>
 
-    <img src="patipoli.jpg" alt="Control VMP" class="hero-img" onerror="this.style.display='none'" />
-
-    <div class="content">
-      <div class="alert alert-info">
-        📱 <strong>Uso en Vía Pública:</strong> Selecciona los parámetros detectados para obtener denuncias e inmovilización de forma automática.
+    <!-- BLOQUE 1 -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="step-num">01</span>
+        <h2>Características Técnicas y Velocidad</h2>
       </div>
 
-      <!-- BLOQUE 1 -->
-      <h2>1. Características Técnicas del Vehículo</h2>
-
       <div class="field">
-        <label class="block-label" for="velocidad_max">Velocidad máxima constatada / medida / declarada (km/h):</label>
+        <label class="field-label" for="velocidad_max">Velocidad máxima constatada / medida / declarada (km/h)</label>
         <input type="number" id="velocidad_max" min="0" max="120" step="1" value="25" />
       </div>
 
       <div id="bloque_trucado">
-        <label class="check-row">
+        <label class="toggle-tile">
           <input type="checkbox" id="trucado" />
-          <span>¿Manipulado / Deslimitado / Menú oculto P0(8) / Botón / Interruptor / App?</span>
+          <span class="toggle-text">¿Manipulado / Deslimitado / Menú oculto P0(8) / Botón / Interruptor / App?</span>
         </label>
 
-        <label class="check-row">
+        <label class="toggle-tile">
           <input type="checkbox" id="sillin_sin_autoeq" />
-          <span>¿Dispone de asiento o sillín SIN sistema de autoequilibrado?</span>
+          <span class="toggle-text">¿Dispone de asiento o sillín SIN sistema de autoequilibrado?</span>
         </label>
 
-        <div id="sub_sillin" class="indent hidden">
-          <label class="check-row">
+        <div id="sub_sillin" class="nested-box hidden">
+          <label class="toggle-tile">
             <input type="checkbox" id="tiene_pedales" />
-            <span>¿Dispone de pedales de tracción humana?</span>
+            <span class="toggle-text">¿Dispone de pedales de tracción humana?</span>
           </label>
 
-          <div id="sub_pedales" class="indent hidden">
-            <label class="check-row">
+          <div id="sub_pedales" class="nested-box hidden">
+            <label class="toggle-tile">
               <input type="checkbox" id="potencia_gt_250w" />
-              <span>¿La potencia nominal continua supera los 250 W (hasta 1.000 W)?</span>
+              <span class="toggle-text">¿La potencia nominal continua supera los 250 W (hasta 1.000 W)?</span>
             </label>
-            <label class="check-row">
+            <label class="toggle-tile">
               <input type="checkbox" id="funciona_sin_pedalear" />
-              <span>¿Dispone de gatillo / acelerador directo (el motor funciona sin necesidad de pedalear)?</span>
+              <span class="toggle-text">¿Dispone de gatillo / acelerador directo (funciona sin pedalear)?</span>
             </label>
           </div>
         </div>
       </div>
 
       <div id="avisos_bloque1"></div>
+    </section>
 
-      <!-- BLOQUES 2, 3, 4 -->
-      <div id="bloques_vmp">
-        <!-- BLOQUE 2 (SIN RÉGIMEN TRANSITORIO - VIGENTE DESDE 22/01/2027) -->
-        <h2>2. Certificación, Registro RNV y Placa DGT</h2>
+    <!-- BLOQUES 2, 3 Y 4 -->
+    <div id="bloques_vmp">
+      <!-- BLOQUE 2 -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="step-num">02</span>
+          <h2>Certificación, Registro y Placa DGT</h2>
+        </div>
 
-        <p class="caption">ℹ️ <em>Finalizado el periodo transitorio el 22/01/2027, todo VMP debe contar con Certificado de Circulación DGT, inscripción en el RNV y etiqueta identificativa.</em></p>
+        <p class="hint-note">Si carece de certificado, su inscripción o distintivo no habilitan la circulación.</p>
 
-        <label class="check-row">
+        <label class="toggle-tile">
           <input type="checkbox" id="vmp_cert" checked />
-          <span>¿Dispone de Certificado de Circulación DGT (placa de marcaje VMP)?</span>
+          <span class="toggle-text">¿Dispone de Certificado de Circulación DGT?</span>
         </label>
-        <label class="check-row">
+        <label class="toggle-tile">
           <input type="checkbox" id="vmp_reg" checked />
-          <span>¿Inscrito en el Registro de Vehículos Ligeros (RNV)?</span>
+          <span class="toggle-text">¿Consta inscrito en el Registro de Vehículos Ligeros (RNV)?</span>
         </label>
-        <label class="check-row">
+        <label class="toggle-tile">
           <input type="checkbox" id="vmp_etiq" checked />
-          <span>¿Exhibe la Etiqueta Identificativa (Placa DGT)?</span>
+          <span class="toggle-text">¿Exhibe la etiqueta / placa identificativa DGT?</span>
         </label>
 
         <div id="avisos_bloque2"></div>
+      </section>
 
-        <!-- BLOQUE 3 -->
-        <h2>3. Requisitos de Seguro Obligatorio</h2>
+      <!-- BLOQUE 3 -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="step-num">03</span>
+          <h2>Seguro Obligatorio (MOM &gt; 25 kg)</h2>
+        </div>
 
         <div class="field">
-          <label class="block-label" for="peso_mom">Masa en Orden de Marcha - MOM (kg):</label>
+          <label class="field-label" for="peso_mom">Masa en Orden de Marcha - MOM (kg)</label>
           <input type="number" id="peso_mom" min="0" max="150" step="1" value="20" />
         </div>
 
         <div class="field">
-          <label class="block-label" for="estado_seguro">Estado del Seguro de Responsabilidad Civil:</label>
+          <label class="field-label" for="estado_seguro">Estado del Seguro de Responsabilidad Civil</label>
           <select id="estado_seguro">
             <option value="vigente">Con Seguro Vigente</option>
             <option value="circular_sin">Circular Sin Seguro</option>
@@ -291,35 +586,48 @@
         </div>
 
         <div id="avisos_bloque3"></div>
+      </section>
 
-        <!-- BLOQUE 4 -->
-        <h2>4. Conducta del Conductor y Equipamiento Técnico (Anexo XXI RGVeh / SANC 2026/27)</h2>
+      <!-- BLOQUE 4 -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="step-num">04</span>
+          <h2>Conducta y Equipamiento Técnico</h2>
+        </div>
 
         <div class="alert alert-warn">
-          💡 <strong>Aviso de Vacatio Legis (Alumbrado):</strong> La obligación de llevar siempre encendido el alumbrado a todas horas (día y noche) del RD 518/2026 <strong>entrará en vigor el 1 de octubre de 2027</strong>. Hasta esa fecha solo es obligatorio de noche, en túneles o con escasa visibilidad.
+          💡 <strong>Vacatio Legis Alumbrado:</strong> El uso permanente del alumbrado (día y noche) según el RD 518/2026 entra en vigor el <strong>1 de octubre de 2027</strong>. Hasta entonces rige de noche, en túneles o con baja visibilidad.
         </div>
 
         <div id="lista_infracciones"></div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 5: RESULTADO -->
+    <section class="panel" id="bloque_resultado">
+      <div class="panel-header">
+        <span class="step-num">05</span>
+        <h2>Resultado de la Intervención</h2>
       </div>
 
-      <!-- BLOQUE 5: RESULTADO -->
-      <div id="bloque_resultado">
-        <h2>📋 Resultado de la Intervención</h2>
-        <div id="estado_inmovilizacion"></div>
-        <div id="lista_denuncias"></div>
-        <div id="caja_resumen" class="hidden">
-          <label class="block-label" for="resumen_texto" style="margin-top:14px;">📋 Resumen para copiar/pegar en aviso o atestado:</label>
-          <textarea id="resumen_texto" rows="9" readonly></textarea>
-          <div class="btn-row">
-            <button type="button" class="btn-primary" id="btn_copiar">📋 Copiar acta al portapapeles</button>
-            <button type="button" class="btn-secondary" id="btn_reset">🔄 Reiniciar</button>
-          </div>
-        </div>
-      </div>
+      <div id="estado_inmovilizacion"></div>
+      <div id="lista_denuncias"></div>
 
-      <footer>
-        ⚠️ <strong>Aviso Legal / Disclaimer:</strong> La información proporcionada por esta herramienta es de carácter orientativo. El agente actuante deberá verificar la calificación jurídica y las medidas cautelares aplicables conforme a la normativa vigente y a las instrucciones/protocolos internos dictados por su respectiva Jefatura de Policía Local.
-      </footer>
+      <div id="caja_resumen" class="hidden">
+        <label class="field-label" for="resumen_texto" style="margin-top:12px;">Acta / Resumen para copiar</label>
+        <textarea id="resumen_texto" rows="9" readonly></textarea>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      ⚠️ <strong>Aviso Operativo:</strong> Herramienta orientativa de apoyo en vía pública. Verifica siempre la calificación jurídica, el codificado vigente y las instrucciones de tu Jefatura.
+    </footer>
+  </main>
+
+  <div class="dock-actions">
+    <div class="dock-inner">
+      <button type="button" class="btn btn-copiar" id="btn_copiar">📋 Copiar acta</button>
+      <button type="button" class="btn btn-reset" id="btn_reset">🔄 Limpiar</button>
     </div>
   </div>
 
@@ -442,8 +750,8 @@
     const listaInfEl = document.getElementById("lista_infracciones");
     INFRACCIONES_DEF.forEach(item => {
       const lbl = document.createElement("label");
-      lbl.className = "check-row";
-      lbl.innerHTML = `<input type="checkbox" class="inf-check" data-id="${item.id}" /><span>${item.label}</span>`;
+      lbl.className = "toggle-tile";
+      lbl.innerHTML = `<input type="checkbox" class="inf-check" data-id="${item.id}" /><span class="toggle-text">${item.label}</span>`;
       listaInfEl.appendChild(lbl);
     });
 
@@ -464,6 +772,7 @@
       const avisos3 = document.getElementById("avisos_bloque3");
       const bloquesVmp = document.getElementById("bloques_vmp");
       const bloqueRes = document.getElementById("bloque_resultado");
+      const pill = document.getElementById("contador_denuncias_pill");
 
       avisos1.innerHTML = "";
       avisos2.innerHTML = "";
@@ -472,11 +781,12 @@
       if (velocidad <= 6.0) {
         avisos1.innerHTML = `
           <div class="alert alert-warn">🧸 <strong>CATEGORÍA: JUGUETE</strong> (Directiva 2009/48/CE / RD 1205/2011).</div>
-          <div class="alert alert-err">❌ <strong>NO ES UN VMP NI UN VPL.</strong> El artefacto no supera la velocidad mínima de 6 km/h por diseño.</div>
-          <div class="alert alert-info">ℹ️ <strong>FIN DE LA EVALUACIÓN:</strong> Al tratarse de un juguete, no requiere ningún trámite ni autorización de tráfico (exento de seguro obligatorio, inscripción RNV, certificado DGT, matrícula, etiqueta y edad mínima).</div>
+          <div class="alert alert-err">❌ <strong>NO ES UN VMP NI UN VPL.</strong> Velocidad máxima por diseño ≤ 6 km/h.</div>
+          <div class="alert alert-info">ℹ️ <strong>FIN DE LA EVALUACIÓN:</strong> Sin trámites ni exigencias de tráfico (seguro, RNV, certificado, matrícula o edad mínima).</div>
         `;
         bloquesVmp.classList.add("hidden");
         bloqueRes.classList.add("hidden");
+        pill.textContent = "0 denuncias";
         return;
       }
 
@@ -488,43 +798,43 @@
         if (!pot250 && !sinPedalear && velocidad <= 25.0 && !trucado) {
           avisos1.innerHTML = `
             <div class="alert alert-ok">
-              🚲 <strong>CATEGORÍA DETERMINADA: BICICLETA DE PEDALEO ASISTIDO (EPAC / Pedelec - Norma UNE-EN 15194)</strong>
+              🚲 <strong>BICICLETA DE PEDALEO ASISTIDO (EPAC / Pedelec - UNE-EN 15194)</strong>
               <ul>
-                <li><strong>Definición:</strong> Bicicleta equipada con motor auxiliar de potencia nominal continua ≤ 250 W, cuya asistencia se interrumpe a los 25 km/h o si se deja de pedalear.</li>
-                <li><strong>Régimen Legal:</strong> Se rige por las normas aplicables a <strong>bicicletas convencionales</strong> (Reglamento General de Circulación).</li>
-                <li><strong>Exenciones Absolutas:</strong> <strong>NO es un VMP ni un vehículo a motor.</strong> Exenta de Certificado VMP, inscripción RNV, matrícula/etiqueta, seguro obligatorio y permiso de conducir.</li>
+                <li>Motor auxiliar ≤ 250 W con corte a ≤ 25 km/h y sin asistencia sin pedaleo.</li>
+                <li>Se rige por la normativa de <strong>bicicletas convencionales</strong>.</li>
+                <li>Exenta de Certificado VMP, RNV, matrícula/etiqueta, seguro obligatorio y permiso de conducir.</li>
               </ul>
             </div>
-            <div class="alert alert-info">ℹ️ <strong>FIN DE LA EVALUACIÓN:</strong> Al ser una EPAC/bicicleta convencional, no se continúa con preguntas de VMP/VPL.</div>
+            <div class="alert alert-info">ℹ️ <strong>FIN DE LA EVALUACIÓN:</strong> No aplica evaluación de VMP.</div>
           `;
           bloquesVmp.classList.add("hidden");
           bloqueRes.classList.add("hidden");
+          pill.textContent = "0 denuncias";
           return;
         } else if (pot250 && !sinPedalear && velocidad <= 25.0 && !trucado) {
           esCicloMotorL1eA = true;
           avisos1.innerHTML = `
             <div class="alert alert-warn">
-              🛵 <strong>CATEGORÍA DETERMINADA: CICLO DE MOTOR (Categoría L1e-A - Reglamento UE 168/2013)</strong>
+              🛵 <strong>CICLO DE MOTOR (Categoría L1e-A - Reglamento UE 168/2013)</strong>
               <ul>
-                <li><strong>Definición:</strong> Ciclo diseñado para pedalear equipado con propulsión auxiliar de potencia nominal continua > 250 W y ≤ 1.000 W, cuyo corte de asistencia se produce a ≤ 25 km/h.</li>
-                <li><strong>Matrícula:</strong> <strong>SÍ EXIGE MATRÍCULA</strong> (placa amarilla de ciclomotor).</li>
-                <li><strong>Seguro:</strong> <strong>SÍ EXIGE SEGURO</strong> de Responsabilidad Civil.</li>
-                <li><strong>Permiso de Conducir:</strong> <strong>NO REQUIERE PERMISO DE CONDUCIR DE NINGÚN TIPO</strong>.</li>
-                <li><strong>Homologación:</strong> Requiere homologación de tipo europea como vehículo Categoría L1e-A.</li>
+                <li>Potencia nominal continua &gt; 250 W y ≤ 1.000 W, corte ≤ 25 km/h.</li>
+                <li><strong>Exige matrícula</strong> (placa amarilla) y <strong>seguro obligatorio</strong>.</li>
+                <li><strong>No requiere permiso de conducir</strong>.</li>
               </ul>
             </div>
-            <div class="alert alert-info">ℹ️ <strong>FIN DE LA EVALUACIÓN:</strong> Al determinarse como Ciclo de Motor (L1e-A), no se continúa con preguntas de VMP/VPL.</div>
+            <div class="alert alert-info">ℹ️ <strong>FIN DE LA EVALUACIÓN:</strong> No aplica evaluación de VMP.</div>
           `;
           bloquesVmp.classList.add("hidden");
           bloqueRes.classList.add("hidden");
+          pill.textContent = "0 denuncias";
           return;
         } else {
           if (sinPedalear) {
             tieneAceleradorDirecto = true;
-            avisos1.innerHTML += `<div class="alert alert-warn">⚠️ <strong>Pérdida de categoría EPAC / L1e-A:</strong> Al disponer de acelerador directo/gatillo que acciona el motor sin necesidad de pedalear, excede la categoría de bicicleta asistida.</div>`;
+            avisos1.innerHTML += `<div class="alert alert-warn">⚠️ <strong>Pérdida de categoría EPAC / L1e-A:</strong> Dispone de acelerador directo/gatillo sin pedaleo.</div>`;
           } else if (velocidad > 25.0 || trucado) {
             epacDeslimitadaSinGatillo = true;
-            avisos1.innerHTML += `<div class="alert alert-warn">⚠️ <strong>EPAC DESLIMITADA / TRUCADA FUERA DE LA NORMA:</strong> Bicicleta con pedaleo asistido deslimitada que continúa asistiendo por encima de 25 km/h sin disponer de gatillo.</div>`;
+            avisos1.innerHTML += `<div class="alert alert-warn">⚠️ <strong>EPAC DESLIMITADA / TRUCADA:</strong> Excede prestaciones sin gatillo.</div>`;
           }
         }
       }
@@ -545,12 +855,10 @@
         if (trucado || epacDeslimitadaSinGatillo) {
           avisos1.innerHTML += `
             <div class="alert alert-err">
-              🚨 <strong>RESULTADO TÉCNICO: VEHÍCULO MANIPULADO / TRUCADO / DESLIMITADO (FUERA DE LA NORMA)</strong>
+              🚨 <strong>VEHÍCULO MANIPULADO / TRUCADO / DESLIMITADO</strong>
               <ul>
-                <li><strong>Situación:</strong> VMP o EPAC deslimitado, trucado o manipulado (excediendo 25 km/h o especificaciones de fábrica).</li>
-                <li><strong>Sanción por Manipulación:</strong> Opción 1.1.5B - 500 € + Inmovilización.</li>
-                <li><strong>Equiparable a Ciclomotor:</strong> Comprobar certificado/homologación, matrícula, seguro obligatorio y permiso clase ${permisoReq} (posible Art. 384 CP).</li>
-                <li><strong>Continuación:</strong> Se continúa con Certificado, Registro RNV y Pegatina por si estuvo registrado previamente.</li>
+                <li>Denuncia por manipulación/trucaje: <strong>Opción 1.1.5B (500 €)</strong> + Inmovilización.</li>
+                <li>Comprobar equiparación a <strong>${tipoAsimilado}</strong> (certificado/homologación, matrícula, seguro y permiso ${permisoReq}; valorar Art. 384 CP).</li>
               </ul>
             </div>
           `;
@@ -562,18 +870,17 @@
             inmoviliza: "SÍ"
           });
           requiereInmovilizacion = true;
-          motivosInmovilizacion.push("Vehículo no autorizable (Manipulado / deslimitado / trucado fuera de la norma).");
+          motivosInmovilizacion.push("Vehículo no autorizable (Manipulado / deslimitado / trucado).");
           observacionesPenales.push(
-            `OBSERVACIÓN TÉCNICA / PENAL: Vehículo manipulado/trucado/deslimitado (Velocidad: ${velocidad} km/h). Comprobar si puede ser equiparable a ${tipoAsimilado}. Proceden verificar denuncias por carecer de certificado/homologación de ciclomotor, matrícula, seguro obligatorio y permiso de conducir clase ${permisoReq}. De carecer de permiso, se requiere medición en dinamómetro e informe pericial para valorar atestado por Art. 384 CP.`
+            `OBSERVACIÓN TÉCNICA / PENAL: Vehículo manipulado/trucado/deslimitado (Velocidad: ${velocidad} km/h). Comprobar equiparación a ${tipoAsimilado}, certificado/homologación, matrícula, seguro obligatorio y permiso ${permisoReq} (valorar atestado por Art. 384 CP previa medición en dinamómetro e informe pericial).`
           );
         } else {
           avisos1.innerHTML += `
             <div class="alert alert-err">
-              🚨 <strong>CATEGORÍA DETERMINADA: NO VMP</strong>
+              🚨 <strong>NO ES UN VMP · POSIBLE ${tipoAsimilado}</strong>
               <ul>
-                <li><strong>Situación:</strong> Por fabricación (asiento/sillín ${tieneAceleradorDirecto ? "con acelerador directo" : ""} o velocidad por diseño > 25 km/h), NO es un VMP; comprobar equiparación a <strong>${tipoAsimilado}</strong>.</li>
-                <li><strong>Denuncias a comprobar:</strong> Vehículo no autorizable (Opción 1.1.5B), carecer de certificado de circulación, matrícula, seguro obligatorio y permiso clase ${permisoReq}.</li>
-                <li><strong>Vía Penal (Art. 384 CP):</strong> Si carece de permiso, valorar diligencias previa medición en dinamómetro certificado.</li>
+                <li>Por fabricación (sillín ${tieneAceleradorDirecto ? "con acelerador directo" : ""} o velocidad &gt; 25 km/h), comprobar equiparación a <strong>${tipoAsimilado}</strong>.</li>
+                <li>Verificar vehículo no autorizable (Opción 1.1.5B), certificado, matrícula, seguro obligatorio y permiso ${permisoReq} (valorar Art. 384 CP).</li>
               </ul>
             </div>
           `;
@@ -592,9 +899,9 @@
             inmoviliza: "SÍ"
           });
           requiereInmovilizacion = true;
-          motivosInmovilizacion.push(`Vehículo FUERA DE NORMA (posible ${tipoAsimilado} según verificación técnica).`);
+          motivosInmovilizacion.push(`Vehículo fuera de norma (posible ${tipoAsimilado}).`);
           observacionesPenales.push(
-            `OBSERVACIÓN PENAL / TÉCNICA: Vehículo fabricado como ${tipoAsimilado} no VMP. Comprobar si puede ser equiparable a ${tipoAsimilado} a efectos sancionadores y penales. Proceden denuncias por carecer de certificado de circulación, matrícula, seguro obligatorio y permiso de conducir clase ${permisoReq}. De carecer de permiso, valorar diligencias por Art. 384 CP previa medición en dinamómetro.`
+            `OBSERVACIÓN PENAL / TÉCNICA: Vehículo no VMP (posible ${tipoAsimilado}). Verificar certificado de circulación, matrícula, seguro obligatorio y permiso ${permisoReq} (valorar Art. 384 CP previa medición en dinamómetro).`
           );
           paradaNoVmp = true;
         }
@@ -604,29 +911,24 @@
       bloqueRes.classList.remove("hidden");
 
       if (!paradaNoVmp) {
-        // BLOQUE 2: CERTIFICACIÓN, REGISTRO Y ETIQUETA (SIN RÉGIMEN TRANSITORIO)
+        // BLOQUE 2: Sin referencias a VMP anteriores. Si carece de certificado, inscripción o etiqueta no habilitan.
         const tieneCert = document.getElementById("vmp_cert").checked;
         const tieneReg = document.getElementById("vmp_reg").checked;
         const tieneEtiq = document.getElementById("vmp_etiq").checked;
 
-        if (!tieneCert && tieneReg) {
-          avisos2.innerHTML += `<div class="alert alert-warn">⚠️ <strong>VMP sin certificación habilitante:</strong> Finalizado el periodo transitorio el 22/01/2027, la inscripción previa en el RNV o el seguro no habilitan la circulación de un VMP sin Certificado DGT. Se aplica la sanción por carecer de certificado (VEH 22 B-2-5A) y procede su retirada/inmovilización conforme a instrucciones de Jefatura.</div>`;
-        }
-
         if (!tieneCert) {
-          avisos2.innerHTML += `<div class="alert alert-err">⛔ <strong>VMP NO CERTIFICADO (FIN DE MORATORIA 22/01/2027):</strong> El vehículo carece del Certificado de Circulación VMP obligatorio y no está autorizado para circular.</div>`;
+          avisos2.innerHTML += `
+            <div class="alert alert-err">
+              ⛔ <strong>SIN CERTIFICADO DE CIRCULACIÓN DGT:</strong> Carece de certificado; la inscripción o distintivo no resultan válidos para circular.
+            </div>
+          `;
           denuncias.push({
-            concepto: "Circular con VMP careciendo del certificado de circulación obligatorio (fin de régimen transitorio 22/01/2027)",
+            concepto: "No disponer de certificado de circulación obligatorio para VMP",
             codigo: "VEH 22 B-2-5A",
             cuantia: "200 €",
             reducido: "100 €",
-            inmoviliza: "SÍ"
+            inmoviliza: "NO"
           });
-          requiereInmovilizacion = true;
-          motivosInmovilizacion.push("VMP sin Certificado de Circulación obligatorio (fin del periodo transitorio el 22/01/2027; verificar depósito/baja/desguace según instrucción de Jefatura).");
-          observacionesPenales.push(
-            "OBSERVACIÓN ADMINISTRATIVA / TÉCNICA: VMP sin certificado de circulación tras la finalización del periodo transitorio (22/01/2027). No habilitado para circular aunque constara inscripción previa en RNV o seguro. Procede inmovilización/retirada conforme a las instrucciones operativas de Jefatura y codificado vigente."
-          );
         } else if (!tieneReg) {
           denuncias.push({
             concepto: "No inscribir el VMP en el Registro Nacional de Vehículos Ligeros",
@@ -646,13 +948,13 @@
         }
 
         if (!tieneReg && tieneEtiq) {
-          avisos2.innerHTML += `<div class="alert alert-err">🚨 <strong>ALERTA DE SEGURIDAD / INCIDENCIA DOCUMENTAL:</strong> El vehículo exhibe pegatina identificativa pero NO consta inscrito en el RNV.</div>`;
+          avisos2.innerHTML += `<div class="alert alert-err">🚨 <strong>INCIDENCIA DOCUMENTAL:</strong> Exhibe etiqueta identificativa sin constar inscrito en el RNV.</div>`;
           observacionesPenales.push(
-            "OBSERVACIÓN PENAL: El vehículo exhibe etiqueta identificativa imitando la oficial de la DGT sin constar alta ni registro en el RNV. Proceden diligencias informativas / atestado por presunto Delito de Falsedad Documental (Arts. 392/393 del Código Penal) con intervención cautelar del distintivo."
+            "OBSERVACIÓN PENAL: Exhibe etiqueta identificativa sin constar inscrito en el RNV. Valorar diligencias por presunto delito de falsedad documental (Arts. 392/393 CP) e intervención cautelar del distintivo."
           );
         }
 
-        // BLOQUE 3: SEGURO OBLIGATORIO
+        // BLOQUE 3: Solo se denuncia por seguro si pesa más de 25 kg (y velocidad > 14 km/h)
         const pesoMom = parseFloat(document.getElementById("peso_mom").value) || 0;
         const estadoSeguro = document.getElementById("estado_seguro").value;
 
@@ -678,34 +980,11 @@
             requiereInmovilizacion = true;
             motivosInmovilizacion.push("Falta de Seguro Obligatorio en VMP > 25 kg.");
           } else {
-            const cumpleTriple = tieneCert && tieneReg && tieneEtiq;
-            if (cumpleTriple) {
-              if (estadoSeguro === "circular_sin") {
-                denuncias.push({
-                  concepto: "Circular sin seguro obligatorio (VPL certificado y registrado con Placa DGT)",
-                  codigo: "SDA 5A",
-                  cuantia: "300 €",
-                  reducido: "150 €",
-                  inmoviliza: "SÍ"
-                });
-              } else {
-                denuncias.push({
-                  concepto: "Carecer de seguro obligatorio (VPL certificado y registrado con Placa DGT)",
-                  codigo: "SDA 5B",
-                  cuantia: "200 €",
-                  reducido: "100 €",
-                  inmoviliza: "SÍ"
-                });
-              }
-              requiereInmovilizacion = true;
-              motivosInmovilizacion.push("Falta de Seguro Obligatorio en VPL registrado y matriculado.");
-            } else {
-              avisos3.innerHTML = `<div class="alert alert-warn">ℹ️ <strong>Exento de denuncia de seguro:</strong> Según la Instrucción SAC 2026/13, la sanción por seguro en VPL (&lt; 25 kg) requiere cumplir simultáneamente los requisitos (Certificado + Registro + Etiqueta/Placa DGT). Al faltar alguno de ellos, NO procede sancionar por seguro.</div>`;
-            }
+            avisos3.innerHTML = `<div class="alert alert-info">ℹ️ <strong>Sin denuncia por seguro:</strong> Solo procede denuncia por seguro cuando el MOM supera los 25 kg (y velocidad &gt; 14 km/h).</div>`;
           }
         }
 
-        // BLOQUE 4: CONDUCTA Y EQUIPAMIENTO
+        // BLOQUE 4
         document.querySelectorAll(".inf-check:checked").forEach(chk => {
           const def = INFRACCIONES_DEF.find(x => x.id === chk.dataset.id);
           if (def) {
@@ -718,7 +997,9 @@
         });
       }
 
-      // BLOQUE 5: RESULTADO
+      // BLOQUE 5
+      pill.textContent = `${denuncias.length} ${denuncias.length === 1 ? "denuncia" : "denuncias"}`;
+
       const inmovEl = document.getElementById("estado_inmovilizacion");
       const listDenEl = document.getElementById("lista_denuncias");
       const cajaResEl = document.getElementById("caja_resumen");
@@ -726,26 +1007,37 @@
 
       if (requiereInmovilizacion) {
         const items = motivosInmovilizacion.map(m => `<li>${m}</li>`).join("");
-        inmovEl.innerHTML = `<div class="alert alert-err">⛔ <strong>PROCEDE LA INMOVILIZACIÓN Y TRASLADO AL DEPÓSITO MUNICIPAL</strong><ul>${items}</ul></div>`;
+        inmovEl.innerHTML = `
+          <div class="inmov-banner yes">
+            <div class="inmov-title">⛔ PROCEDE INMOVILIZACIÓN Y TRASLADO A DEPÓSITO</div>
+            <ul>${items}</ul>
+          </div>
+        `;
       } else {
-        inmovEl.innerHTML = `<div class="alert alert-ok">🟢 <strong>NO PROCEDE INMOVILIZACIÓN DEL VEHÍCULO</strong></div>`;
+        inmovEl.innerHTML = `
+          <div class="inmov-banner no">
+            <div class="inmov-title">🟢 NO PROCEDE INMOVILIZACIÓN</div>
+          </div>
+        `;
       }
 
       if (denuncias.length > 0 || observacionesPenales.length > 0) {
-        let html = `<h3>Infracciones e Incidencias Registradas (${denuncias.length}):</h3>`;
+        let html = `<p class="hint-note">Infracciones registradas (${denuncias.length})</p>`;
         let resumen = paradaNoVmp
           ? `ACTA DE INTERVENCIÓN - VEHÍCULO FUERA DE NORMA (20647PLV)\nInmovilización: SÍ\n\n`
           : `ACTA DE INTERVENCIÓN VMP - POLICÍA LOCAL (20647PLV)\nInmovilización: ${requiereInmovilizacion ? "SÍ" : "NO"}\n\n`;
 
         denuncias.forEach((d, idx) => {
           html += `
-            <details class="denuncia-card" open>
-              <summary>#${idx + 1} [${d.codigo}] - ${d.cuantia}</summary>
-              <div class="card-body">
+            <details class="inf-card" open>
+              <summary>
+                <span>#${idx + 1} · ${d.codigo}</span>
+                <span class="amt-chip">${d.cuantia}</span>
+              </summary>
+              <div class="inf-body">
                 <div><strong>Concepto:</strong> ${d.concepto}</div>
-                <div><strong>Código DGT:</strong> <code>${d.codigo}</code></div>
-                <div><strong>Cuantía Íntegra:</strong> ${d.cuantia}</div>
-                <div><strong>Cuantía Reducida (50%):</strong> ${d.reducido}</div>
+                <div><strong>Código:</strong> <code>${d.codigo}</code></div>
+                <div><strong>Cuantía íntegra:</strong> ${d.cuantia} · <strong>Reducida (50%):</strong> ${d.reducido}</div>
                 <div><strong>Inmovilización:</strong> ${d.inmoviliza}</div>
               </div>
             </details>
@@ -754,7 +1046,7 @@
         });
 
         if (observacionesPenales.length > 0) {
-          resumen += "--- DILIGENCIAS / OBSERVACIONES EN MATERIA PENAL / TÉCNICA ---\n";
+          resumen += "--- DILIGENCIAS / OBSERVACIONES ---\n";
           observacionesPenales.forEach(obs => {
             html += `<div class="alert alert-warn">${obs}</div>`;
             resumen += `${obs}\n\n`;
@@ -765,7 +1057,7 @@
         txtEl.value = resumen.trim();
         cajaResEl.classList.remove("hidden");
       } else {
-        listDenEl.innerHTML = `<div class="alert alert-info">👌 No se han registrado infracciones con los datos seleccionados.</div>`;
+        listDenEl.innerHTML = `<div class="alert alert-info">👌 Sin infracciones registradas con los parámetros actuales.</div>`;
         cajaResEl.classList.add("hidden");
       }
     }
@@ -775,11 +1067,12 @@
 
     document.getElementById("btn_copiar").addEventListener("click", async () => {
       const txt = document.getElementById("resumen_texto").value;
+      if (!txt) return;
       try {
         await navigator.clipboard.writeText(txt);
         const btn = document.getElementById("btn_copiar");
-        btn.textContent = "✅ ¡Acta copiada!";
-        setTimeout(() => (btn.textContent = "📋 Copiar acta al portapapeles"), 2000);
+        btn.textContent = "✅ ¡Copiada!";
+        setTimeout(() => (btn.textContent = "📋 Copiar acta"), 1800);
       } catch (e) {
         document.getElementById("resumen_texto").select();
         document.execCommand("copy");
