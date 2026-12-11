@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1d3a">
+<title>VMP · Intervención policial</title>
+<style>
+:root{--bg:#e9edf2;--card:#fff;--tx:#0b1220;--mu:#5b6678;--bd:#d3dae3;--navy:#0b1d3a;--gold:#c8a24a;--sw:#1d4f91;
+--ok:#1a7f4b;--okb:#e3f4ea;--er:#b42318;--erb:#fde8e6;--wa:#a86b00;--wab:#fff3d6;--in:#1d4f91;--inb:#e4eefb}
+@media(prefers-color-scheme:dark){:root{--bg:#070d19;--card:#111a2c;--tx:#e6ebf3;--mu:#93a0b5;--bd:#25324b;--sw:#4b86d6;
+--ok:#5ad08d;--okb:#0f2a1d;--er:#ff8f85;--erb:#3a1512;--wa:#f2c25a;--wab:#33270a;--in:#8bb8f5;--inb:#0f2342}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;display:flex;align-items:center;gap:12px}
+header svg{flex:none;width:34px;height:40px}
+header h1{margin:0;font-size:1.05rem;letter-spacing:.14em;font-weight:700}
+header p{margin:2px 0 0;font-size:.8rem;color:#b9c6dc}
+.id{margin-left:auto;border:1px solid var(--gold);color:var(--gold);padding:3px 8px;border-radius:4px;font-weight:700;font-size:.78rem;letter-spacing:.08em;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:4px 14px 12px;margin-bottom:12px}
+.card h2{display:flex;align-items:center;gap:10px;font-size:1rem;margin:12px 0 4px;letter-spacing:.02em}
+.card h2 i{flex:none;display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--gold);border-radius:6px;font-style:normal;font-size:.85rem;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--bd);cursor:pointer;min-height:54px}
+.row span{flex:1}
+.row input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:15px;background:#8c98aa;position:relative;margin:0;transition:background .15s}
+.row input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.row input:checked{background:var(--sw)}.row input:checked::after{left:23px}
+.row:has(input:disabled){opacity:.4;cursor:not-allowed}.row input:disabled{cursor:not-allowed}
+.l{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}
+input[type=number],select{width:100%;font:inherit;font-size:1.15rem;padding:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.box{border-left:4px solid var(--c);background:var(--cb);padding:10px 12px;border-radius:6px;margin:10px 0;font-size:.95rem}
+.box ul{margin:6px 0 0;padding-left:18px}.box li{margin:3px 0}
+.ok{--c:var(--ok);--cb:var(--okb)}.err{--c:var(--er);--cb:var(--erb)}.warn{--c:var(--wa);--cb:var(--wab)}.info{--c:var(--in);--cb:var(--inb)}
+h3{font-size:.95rem;margin:16px 0 6px}
+#res h2{font-size:1.05rem;margin:6px 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:8px;margin:8px 0;padding:10px 12px}
+summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+summary em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+details p{margin:8px 0 0;font-size:.92rem}code{font-size:.88rem}
+textarea{width:100%;font:.8rem/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin-top:8px}
+button.cp{width:100%;font:inherit;font-weight:700;padding:14px;border:0;border-radius:8px;background:var(--navy);color:#fff;margin-top:8px;letter-spacing:.04em}
+footer{padding:4px 14px 20px;color:var(--mu);font-size:.78rem;text-align:center;max-width:640px;margin:0 auto}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--c);color:#fff;border-top:3px solid rgba(255,255,255,.35);cursor:pointer;z-index:5}
+#bar b{font-size:1.02rem;letter-spacing:.05em}#bar span{font-size:.9rem;opacity:.92;text-align:right}
+#bar.ok{--c:#14663c}#bar.err{--c:#a1190f}#bar.info{--c:#1d4f91}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1.5 31.5 7v13c0 9-6 15.5-14.500 18.500C8.500 35.500 2.500 29 2.500 20V7z" fill="none" stroke="#c8a24a" stroke-width="2.500"/><path d="M17 9v20M10 16h14" stroke="#c8a24a" stroke-width="2.500" stroke-linecap="round"/></svg>
+<div><h1>POLICÍA LOCAL</h1><p>Intervención con VMP · Normativa 2027</p></div>
+<span class="id">20647PLV</span>
+</header>
+<main>
+
+<section class="card">
+<h2><i>1</i>Vehículo</h2>
+<label class="l" for="vel">Velocidad máxima constatada, medida o declarada (km/h)</label>
+<input type="number" id="vel" min="0" max="120" step="1" value="25" inputmode="decimal">
+<label class="row" style="margin-top:10px"><span>Manipulado, deslimitado, menú oculto P0(8), botón, interruptor o app</span><input type="checkbox" id="truc"></label>
+<label class="row"><span>Asiento o sillín SIN sistema de autoequilibrado</span><input type="checkbox" id="sill"></label>
+<label class="row" id="rped" hidden><span>Pedales de tracción humana</span><input type="checkbox" id="ped"></label>
+<div id="rpot" hidden>
+<label class="row"><span>Potencia nominal continua superior a 250 W (hasta 1.000 W)</span><input type="checkbox" id="pot"></label>
+<label class="row"><span>Gatillo o acelerador directo (el motor funciona sin pedalear)</span><input type="checkbox" id="acel"></label>
+</div>
+<div id="msg"></div>
+</section>
+
+<div id="s2">
+<section class="card">
+<h2><i>2</i>Certificación y registro</h2>
+<div class="box info">Desde el 22/01/2027 solo pueden circular los VMP con certificado de circulación DGT.</div>
+<label class="row"><span>Certificado de circulación DGT (placa de marcaje de fábrica)</span><input type="checkbox" id="c1" checked></label>
+<label class="row"><span>Inscrito en el Registro de Vehículos Ligeros (RNV)</span><input type="checkbox" id="r1" checked></label>
+<label class="row"><span>Exhibe la etiqueta identificativa</span><input type="checkbox" id="e1" checked></label>
+</section>
+<div id="msg2"></div>
+
+<section class="card">
+<h2><i>3</i>Seguro obligatorio</h2>
+<label class="l" for="mom">Masa en orden de marcha, MOM (kg)</label>
+<input type="number" id="mom" min="0" max="150" step="1" value="20" inputmode="decimal">
+<label class="l" for="seg">Estado del seguro de responsabilidad civil</label>
+<select id="seg"><option>Con Seguro Vigente</option><option>Circular Sin Seguro</option><option>Carecer de Seguro</option></select>
+</section>
+<div id="msg3"></div>
+
+<section class="card">
+<h2><i>4</i>Conducta y equipamiento</h2>
+<div class="box warn"><b>Alumbrado</b>: desde el 1/10/2027 debe ir encendido permanentemente en el uso profesional del VMP (RD 518/2026). En el resto, solo de noche, en túnel o con escasa visibilidad.</div>
+<div id="conv"></div>
+</section>
+</div>
+
+<div id="res"></div>
+</main>
+<footer>⚠️ Información orientativa. El agente actuante verificará la calificación jurídica y las medidas cautelares conforme a la normativa vigente y a los protocolos de su Jefatura de Policía Local.</footer>
+<div id="bar" onclick="document.getElementById('res').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0"></div>
+
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).checked,show=(id,b)=>$(id).hidden=!b;
+const box=(c,h)=>`<div class="box ${c}">${h}</div>`;
+const d=(c,cod,q,r,i)=>({c,cod,q,r,i});
+let T='';
+const C=[
+['fren','Fallo o deficiencia en el sistema de frenado',d('Circular con VMP que presenta deficiencias graves o ineficacia total en el sistema de frenado (Anexo XXI RGVeh)','VEH 22 B-2-5E','200 €','100 €','SÍ'),'Deficiencia grave en la seguridad activa (fallo total o grave en el sistema de frenado).'],
+['timb','Sin timbre / avisador sonoro o sin pata de cabra',d('Carecer de dispositivo sonoro (timbre) o sistema de estabilización (pata de cabra) exigido en el Anexo XXI del RGVeh','VEH 22 B-2-5F','80 €','40 €','NO')],
+['m15','Conductor menor de 15 años',d('Conducir un vehículo de movilidad personal un menor de 15 años','CIR 155 3 5A (Art. 155.3 RGCir)','200 €','100 €','NO')],
+['casc','Sin casco homologado o mal abrochado',d('Conducir VMP sin utilizar adecuadamente abrochado el casco de protección homologado o certificado','CIR 118 3 5D (Art. 118.3 RGCir)','200 €','100 €','SÍ'),'Conducir VMP sin casco de protección obligatorio (Art. 104.1.c LTSV).'],
+['refl','Sin elemento luminoso o reflectante visible a 150 m de noche',d('Conducir VMP de noche o baja visibilidad sin elemento luminoso o reflectante (150 m)','CIR 118 3 5E (Art. 118.3 RGCir)','200 €','100 €','NO')],
+['inte','Por vía interurbana, travesía o túnel prohibido',d('Circular con VMP por lugar prohibido (travesía, vía interurbana, túnel urbano)','CIR 038 4 5B (Art. 38.4 RGCir)','200 €','100 €','NO')],
+['alum','De noche o en túnel sin alumbrado obligatorio',d('Circular con VMP sin llevar encendido el alumbrado obligatorio (noche/túnel)','CIR 155 5 5A (Art. 155.5 RGCir)','200 €','100 €','NO')],
+['acer','Por la acera o zona peatonal',d('Circular con VMP por la acera o zona peatonal prohibida','CIR 152 1 5A / Art. 121.5 RGCir','200 €','100 €','NO')],
+['movi','Teléfono móvil o auriculares conectados',d('Conducir VMP utilizando auriculares o sosteniendo manualmente el teléfono móvil','CIR 018 2 5C (Art. 18.2 RGCir)','200 €','100 €','NO')],
+['pasj','Segundo pasajero en VMP monoplaza',d('Circular 2 personas en VMP cuya capacidad autorizada es de 1 sola plaza','CIR 012 2 5A (Art. 9.1 RGCir)','100 €','50 €','NO')],
+['alco','Bajo los efectos del alcohol (positivo general o tasa 0.0 en menores)',d('Conducir VMP con tasa de alcohol superior a la permitida (tasa 0.0 en menores)','RGCIR 20.1 / LSV 14.1','500 € / 1.000 €','250 € / 500 €','SÍ'),'Conductor bajo los efectos del alcohol.'],
+['drog','Bajo los efectos de drogas o negativa a las pruebas',d('Conducir VMP con presencia de drogas o negativa a efectuar las pruebas','LSV 14.1.5.A / LSV 14.2.5.A','1.000 €','500 €','SÍ'),'Conductor bajo los efectos de drogas o negativa.']
+];
+$('conv').innerHTML=C.map(c=>`<label class="row"><span>${c[1]}</span><input type="checkbox" id="k_${c[0]}"></label>`).join('');
+
+function result(D,inm,mot,obs,head){
+  let h='<h2>Resultado de la intervención</h2>',t=head+'\nInmovilización: '+(inm?'SÍ':'NO')+'\n\n';
+  h+=inm?box('err','<b>PROCEDE LA INMOVILIZACIÓN Y TRASLADO AL DEPÓSITO MUNICIPAL</b><ul>'+mot.map(m=>'<li>'+m+'</li>').join('')+'</ul>'):box('ok','<b>NO PROCEDE INMOVILIZACIÓN DEL VEHÍCULO</b>');
+  if(!D.length&&!obs.length){T='';return h+box('info','No se han registrado infracciones con los datos seleccionados.')}
+  h+=`<h3>Infracciones e incidencias (${D.length})</h3>`;
+  D.forEach((x,i)=>{
+    h+=`<details><summary><span>#${i+1} ${x.cod}</span><em>${x.q}</em></summary><p><b>Concepto:</b> ${x.c}<br><b>Código DGT:</b> <code>${x.cod}</code><br><b>Íntegra:</b> ${x.q} · <b>Reducida (50%):</b> ${x.r}<br><b>Inmovilización:</b> ${x.i}</p></details>`;
+    t+=`#${i+1} Código: ${x.cod}\nConcepto: ${x.c}\nCuantía: ${x.q} (Reducida: ${x.r})\n\n`;
+  });
+  if(obs.length){t+='--- DILIGENCIAS / OBSERVACIONES EN MATERIA PENAL / TÉCNICA ---\n';obs.forEach(o=>{h+=box('warn',o);t+=o+'\n\n'})}
+  T=t;
+  return h+'<textarea id="ta" readonly rows="8" aria-label="Resumen"></textarea><button type="button" class="cp" onclick="cp()">COPIAR RESUMEN</button>';
+}
+function cp(){const a=$('ta');a.select();try{navigator.clipboard.writeText(a.value)}catch(e){document.execCommand('copy')}}
+
+function calc(){
+  const vel=+$('vel').value||0,tr=v('truc'),si=v('sill'),pe=si&&v('ped');
+  show('rped',si);show('rpot',pe);
+  const M=[],M2=[],M3=[],D=[],mot=[],obs=[];let inm=false,desl=false,acel=false;
+  const out=(cont,res,head,lab)=>{
+    $('msg').innerHTML=M.join('');show('s2',cont);$('msg2').innerHTML=cont?M2.join(''):'';$('msg3').innerHTML=cont?M3.join(''):'';
+    $('res').innerHTML=res?result(D,inm,mot,obs,head):'';
+    if($('ta'))$('ta').value=T;
+    const b=$('bar');
+    if(res){b.className=inm?'err':'ok';b.innerHTML=`<b>${inm?'INMOVILIZAR':'SIN INMOVILIZACIÓN'}</b><span>${D.length} denuncia${D.length==1?'':'s'}${obs.length?' · '+obs.length+' obs.':''}</span>`}
+    else{b.className='info';b.innerHTML=`<b>${lab}</b><span>Fin de la evaluación</span>`}
+  };
+
+  if(vel<=6){
+    M.push(box('warn','<b>JUGUETE</b> (Directiva 2009/48/CE / RD 1205/2011).'),
+      box('err','<b>NO ES UN VMP NI UN VPL</b>: no supera la velocidad mínima de 6 km/h por diseño.'),
+      box('info','Fin de la evaluación: no requiere trámite ni autorización de tráfico (sin seguro, inscripción RNV, certificado DGT, matrícula, etiqueta ni edad mínima).'));
+    return out(0,0,'','JUGUETE');
+  }
+  if(pe){
+    const pot=v('pot'),ac=v('acel');
+    if(!pot&&!ac&&vel<=25&&!tr){
+      M.push(box('ok','<b>BICICLETA DE PEDALEO ASISTIDO (EPAC / Pedelec, UNE-EN 15194)</b><ul><li>Motor auxiliar ≤ 250 W cuya asistencia se interrumpe a 25 km/h o al dejar de pedalear.</li><li>Se rige por las normas de las bicicletas convencionales (RGC).</li><li>NO es un VMP ni un vehículo a motor: sin certificado VMP, RNV, matrícula/etiqueta, seguro ni permiso.</li></ul>'),
+        box('info','Fin de la evaluación: no se continúa con preguntas de VMP/VPL.'));
+      return out(0,0,'','EPAC · BICICLETA');
+    }
+    if(pot&&!ac&&vel<=25&&!tr){
+      M.push(box('warn','<b>CICLO DE MOTOR (L1e-A, Reglamento UE 168/2013)</b><ul><li>Ciclo para pedalear con propulsión auxiliar > 250 W y ≤ 1.000 W, con corte de asistencia a ≤ 25 km/h.</li><li><b>Matrícula</b>: SÍ (placa amarilla de ciclomotor). <b>Seguro</b>: SÍ.</li><li><b>Permiso de conducir</b>: NO requiere ninguno (a diferencia de los L1e-B).</li><li>Requiere homologación de tipo europea como L1e-A.</li></ul>'),
+        box('info','Fin de la evaluación: no se continúa con preguntas de VMP/VPL.'));
+      return out(0,0,'','CICLO DE MOTOR L1e-A');
+    }
+    if(ac){acel=true;M.push(box('warn','<b>Pérdida de categoría EPAC / L1e-A</b>: el acelerador directo acciona el motor sin pedalear y excede la categoría de bicicleta asistida.'))}
+    else if(vel>25||tr){desl=true;M.push(box('warn','<b>EPAC deslimitada / trucada fuera de la norma</b>: sigue asistiendo por encima de 25 km/h sin gatillo. No es una EPAC legal ni un ciclomotor de fábrica: vehículo no autorizable para circular.'))}
+  }
+
+  if(vel>25||tr||si){
+    const cic=vel<=45,tipo=cic?'CICLOMOTOR (Categoría L1e-B)':'MOTOCICLETA (Categoría L3e)',per=cic?'AM':'A1 / A2 / A';
+    if(tr||desl){
+      M.push(box('err',`<b>VEHÍCULO MANIPULADO / TRUCADO / DESLIMITADO (fuera de la norma)</b><ul><li>VMP o EPAC que excede los 25 km/h o sus especificaciones de fábrica.</li><li><b>Sanción</b>: vehículo no autorizable / manipulado con prestaciones superiores (Opción 1.1.5B, 500 € + inmovilización).</li><li><b>Comprobar si es equiparable a ciclomotor / vehículo a motor</b> (inspección técnica o pericial): certificado de circulación/homologación, matrícula, seguro y permiso clase ${per} (posible vía penal, Art. 384 CP).</li><li>Se continúa con certificado, RNV y etiqueta.</li></ul>`));
+      D.push(d('Circular con vehículo no autorizable que ofrece prestaciones superiores por trucaje/manipulación/deslimitación','Opción 1.1.5B (Instrucción 2019/S-149)','500 €','250 €','SÍ'));
+      inm=true;mot.push('Vehículo no autorizable (manipulado / deslimitado / trucado fuera de la norma).');
+      obs.push(`OBSERVACIÓN TÉCNICA / PENAL: vehículo manipulado/trucado/deslimitado (velocidad: ${vel} km/h). Comprobar si puede ser equiparable a ${tipo}. Proceden verificar denuncias por carecer de certificado/homologación de ciclomotor, matrícula, seguro obligatorio y permiso de conducir clase ${per}. De carecer de permiso, se requiere medición en dinamómetro e informe pericial para valorar atestado por Art. 384 CP.`);
+    }else{
+      M.push(box('err',`<b>NO ES UN VMP</b><ul><li>Por sus características de fabricación (asiento/sillín${acel?' con acelerador directo':''} o velocidad por diseño > 25 km/h). Comprobar si es equiparable a ${tipo}.</li><li><b>Denuncias a comprobar</b>: 1) vehículo no autorizable / sin homologación (1.1.5B, 500 € + inmovilización); 2) sin certificado de circulación/homologación; 3) sin matrícula (placa amarilla); 4) sin seguro obligatorio (SDA); 5) sin permiso clase ${per}.</li><li><b>Vía penal (Art. 384 CP)</b>: sin permiso, valorar atestado (exige informe pericial y medición en dinamómetro certificado).</li></ul>`));
+      D.push(d(`Circular con vehículo no autorizable como VMP / equipado como ${tipo} sin homologación`,'Opción 1.1.5B (Instrucción 2019/S-149)','500 €','250 €','SÍ'),
+             d(`Carecer de permiso de conducir de la clase ${per} exigible para ${tipo}`,'LSV 61 1 5A','500 €','250 €','SÍ'));
+      inm=true;mot.push(`Vehículo FUERA DE NORMA (posible ${tipo} según verificación técnica).`);
+      obs.push(`OBSERVACIÓN PENAL / TÉCNICA: vehículo fabricado como ${tipo} no VMP. Comprobar si puede ser equiparable a ${tipo} a efectos sancionadores y penales. Proceden denuncias por carecer de certificado de circulación, matrícula, seguro obligatorio y permiso de conducir clase ${per}. De carecer de permiso, valorar diligencias por Art. 384 CP previa medición en dinamómetro.`);
+      return out(0,1,'ACTA DE INTERVENCIÓN - VEHÍCULO FUERA DE NORMA (20647PLV)');
+    }
+  }
+
+  // Bloque 2: certificado, registro, etiqueta
+  const cert=v('c1'),reg=v('r1'),eti=v('e1');
+  if(!cert&&reg)M2.push(box('warn','<b>Inscripción no válida</b>: un VMP sin certificado no puede estar válidamente inscrito; su inscripción ha dejado de surtir efectos desde el 22/01/2027. Se aplica la sanción por carecer de certificado (VEH 22 B-2-5A).'));
+  if(!cert)D.push(d('No disponer de certificado de circulación obligatorio para VMP','VEH 22 B-2-5A','200 €','100 €','NO'));
+  else if(!reg)D.push(d('No inscribir el VMP en el Registro Nacional de Vehículos Ligeros','VEH 22 B-2-5B','100 €','50 €','NO'));
+  else if(!eti)D.push(d('No disponer o no exhibir la etiqueta identificativa de la DGT en VMP inscrito','VEH 22 B-2-5C','80 €','40 €','NO'));
+  if(!reg&&eti){
+    M2.push(box('err','<b>POSIBLE DELITO DE FALSEDAD</b>: el VMP exhibe etiqueta identificativa pero NO consta inscrito en el RNV. Sin inscripción no se expide etiqueta: no puede ser la suya, probablemente lleva la de otro vehículo.'));
+    obs.push('OBSERVACIÓN PENAL: el VMP, sin constar inscrito en el RNV, exhibe una etiqueta identificativa que no puede corresponderle (posiblemente de otro vehículo). Proceden diligencias informativas / atestado por presunto delito de falsedad documental (Arts. 392/393 del Código Penal) con intervención cautelar del distintivo y comprobación del vehículo al que está asignada.');
+  }
+
+  // Bloque 3: seguro
+  const mom=+$('mom').value||0,seg=$('seg').value,sin=seg==='Circular Sin Seguro';
+  if(seg!=='Con Seguro Vigente'){
+    if(mom>25&&vel>14){
+      D.push(sin?d('Circular sin seguro obligatorio (VMP > 25 kg asimilado a vehículo a motor)','SDA 5N (Art. 1 bis Ley RC)','800 €','400 €','SÍ')
+                :d('Carecer de seguro obligatorio (VMP > 25 kg asimilado a vehículo a motor)','SDA 5O (Art. 1 bis Ley RC)','610 €','305 €','SÍ'));
+      inm=true;mot.push('Falta de seguro obligatorio en VMP > 25 kg.');
+    }else if(cert&&reg&&eti){
+      D.push(sin?d('Circular sin seguro obligatorio (VPL registrado con certificado y etiqueta)','SDA 5A','300 €','150 €','SÍ')
+                :d('Carecer de seguro obligatorio (VPL registrado con certificado y etiqueta)','SDA 5B','200 €','100 €','SÍ'));
+      inm=true;mot.push('Falta de seguro obligatorio en VPL registrado y matriculado.');
+    }else{
+      M3.push(box('warn','<b>Exento de denuncia de seguro</b>: según la Instrucción SAC 2026/13, la sanción por seguro en VPL (< 25 kg) exige a la vez certificado + registro + etiqueta. Al faltar alguno, NO procede sancionar por seguro.'));
+    }
+  }
+
+  // Bloque 4: conducta
+  C.forEach(c=>{if(v('k_'+c[0])){D.push(c[2]);if(c[3]){inm=true;mot.push(c[3])}}});
+
+  out(1,1,'ACTA DE INTERVENCIÓN VMP - POLICÍA LOCAL (20647PLV)');
+}
+document.addEventListener('input',calc);
+document.addEventListener('change',calc);
+calc();
+</script>
+</body>
+</html>
